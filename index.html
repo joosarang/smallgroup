@@ -3,368 +3,470 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SNS 공유용 (Open Graph) 메타 태그 -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="주사랑교회 소그룹나눔지 | 예수님의 이야기를 들어라">
-    <meta property="og:description" content="대림절 두 번째 주일, 로마서 1장을 통해 만나는 복음의 이야기와 자발적 전념의 자유">
+    <meta property="og:title" content="주사랑교회 소그룹나눔지 | 임마누엘, 영생의 시작">
+    <meta property="og:description" content="12월 27일 주일, 우리 삶 한복판에 함께 거하시는 여호와 하나님과 임마누엘 예수님과의 영원한 동행">
     <meta property="og:image" content="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
-    
-    <title>예수님의 이야기를 들어라 - 주사랑교회 소그룹나눔지</title>
+
+    <title>임마누엘, 영생의 시작 - 주사랑교회 소그룹나눔지</title>
+
+    <!-- Tailwind CSS 및 한글 웹폰트 (Noto Sans KR / Nanum Myeongjo) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
+        /* 기본 폰트 및 부드러운 웜 아이보리 배경 */
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background-color: #f8fafc;
+            background-color: #f6f5f0;
+            background-image: radial-gradient(rgba(30, 58, 110, 0.06) 1px, transparent 1px);
+            background-size: 22px 22px;
             color: #334155;
             scroll-behavior: smooth;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        .font-serif-kr { font-family: 'Nanum Myeongjo', serif; }
-     
-        .bg-pattern {
-            background-color: #f8fafc;
-            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
-            background-size: 30px 30px;
+
+        .font-serif-kr {
+            font-family: 'Nanum Myeongjo', serif;
         }
-        
+
+        .break-keep {
+            word-break: keep-all;
+        }
+
+        /* 스크롤 진입 시 부드러운 페이드 업 애니메이션 */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateY(16px);
+            transition: opacity 0.55s ease-out, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
-     
-        .break-keep { word-break: keep-all; }
-        
-        details summary::-webkit-details-marker { display: none; }
-        details > summary { list-style: none; }
-        details[open] summary ~ * { animation: sweep .5s ease-in-out; }
-        @keyframes sweep {
-            0%    {opacity: 0; transform: translateY(-10px)}
-            100%  {opacity: 1; transform: translateY(0)}
+
+        /* 앵커 이동 시 상단 여백 확보 */
+        section[id] {
+            scroll-margin-top: 1.25rem;
         }
-        
-        /* 인용구 박스 */
-        .quote-box {
-            position: relative;
-            background: #ffffff;
-            border-left: 6px solid #1d4ed8;
-            padding: 1.5rem 1.25rem 1.5rem 2.5rem;
-            margin: 1.5rem 0;
-            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.01);
-            border-radius: 0 1.25rem 1.25rem 0;
+
+        /* 질문 완료 체크 시 은은한 상태 전환 */
+        .q-card.is-done {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
         }
-        @media (min-width: 640px) {
-            .quote-box {
-                padding: 2.5rem 2rem 2rem 3rem;
-                margin: 2rem 0;
-                border-radius: 0 1.5rem 1.5rem 0;
-            }
+        .q-card.is-done .q-check-btn {
+            background-color: #1e3a6e;
+            border-color: #1e3a6e;
+            color: #fef3c7;
         }
-        .quote-box::before {
-            content: '"';
-            position: absolute;
-            top: 5px;
-            left: 10px;
-            font-size: 4rem;
-            color: #dbeafe;
-            font-family: serif;
-            z-index: 0;
-            line-height: 1;
-            opacity: 0.8;
+        .q-card.is-done .q-title {
+            color: #64748b;
         }
-        @media (min-width: 640px) {
-            .quote-box::before {
-                top: 10px;
-                left: 15px;
-                font-size: 6rem;
-            }
+
+        /* 악보 확대 모달 페이드 전환 */
+        #scoreModal {
+            transition: opacity 0.2s ease;
         }
-        
-        /* 섹션 배지 */
-        .section-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
-            color: #ffffff;
-            padding: 0.4rem 1rem;
-            border-radius: 9999px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
-        }
-        @media (min-width: 640px) {
-            .section-badge {
-                font-size: 0.875rem;
-                padding: 0.4rem 1.2rem;
-            }
+        #scoreModal.hidden {
+            display: none;
+            opacity: 0;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
-     
-    <header class="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-800 text-white py-20 md:py-28 px-4 sm:px-6 relative overflow-hidden flex flex-col items-center justify-center text-center shadow-2xl">
-        <div class="absolute inset-0 opacity-40 mix-blend-overlay bg-[url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent"></div>
-        
-        <div class="relative z-10 max-w-4xl mx-auto reveal active mt-4 md:mt-0">
-            <span class="inline-block py-1.5 px-4 sm:px-5 rounded-full bg-white/10 text-blue-50 text-xs sm:text-sm font-bold tracking-widest mb-6 sm:mb-8 backdrop-blur-md border border-blue-200/20 shadow-inner break-keep">
-                대림절 두 번째 주일 | 로마서 1:1-16
-            </span>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 sm:mb-8 break-keep drop-shadow-2xl font-serif-kr">
-                예수님의 이야기를<br class="md:hidden"/> <span class="text-blue-300 italic">들어라</span>
+<body class="selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- 상단 컴팩트 헤더 -->
+    <header class="relative bg-gradient-to-br from-[#0f1c31] via-[#1b335c] to-[#28467a] text-white pt-10 pb-14 sm:pt-12 sm:pb-16 px-4 text-center overflow-hidden shadow-lg">
+        <!-- 배경 텍스처 및 은은한 별빛 그라데이션 -->
+        <div class="absolute inset-0 opacity-25 mix-blend-luminosity bg-[url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center"></div>
+        <div class="absolute -top-16 -right-12 w-56 h-56 rounded-full bg-amber-300/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-12 w-56 h-56 rounded-full bg-sky-300/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <!-- 교회명 및 주일 정보 배지 -->
+            <div class="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white/10 border border-amber-200/30 backdrop-blur-md text-[11px] sm:text-xs font-medium text-amber-100 tracking-wide mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                <span class="break-keep">12월 27일 주일 · 출 3:15 · 마 1:23 · 요 14:16-18</span>
+            </div>
+
+            <!-- 메인 타이틀 -->
+            <h1 class="font-serif-kr text-[1.85rem] sm:text-4xl md:text-[2.65rem] font-extrabold leading-tight tracking-tight mb-3 break-keep drop-shadow">
+                예수님이 우리와<br class="sm:hidden"> <span class="text-amber-200">함께 하십니다</span>
             </h1>
-            <p class="text-base sm:text-lg md:text-xl text-blue-100 font-light max-w-2xl mx-auto break-keep leading-relaxed opacity-95 text-shadow px-2">
-                수많은 세상의 선택지를 닫고 오직 예수 그리스도 한 분께 시선을 고정할 때,<br class="hidden sm:block">
-                우리 영혼의 긴장이 풀리고 세상이 줄 수 없는 참된 자유와 안식이 시작됩니다.
+
+            <!-- 서브 카피 -->
+            <p class="text-[13px] sm:text-[15px] text-slate-200/90 font-light max-w-lg mx-auto leading-relaxed break-keep">
+                우리 삶 한복판에 직접 들어와 함께 숨 쉬기를 원하시는 아버지 하나님.<br class="hidden sm:block">
+                임마누엘 예수님과 함께 시작된 '영생의 동행'을 기쁨으로 찬양합시다.
             </p>
         </div>
-        
-        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-0">
-            <svg class="relative block w-full h-[40px] sm:h-[60px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,121.32,201.5,114.5,241.6,110.63,281.36,99.98,321.39,56.44Z" fill="#f8fafc"></path>
-            </svg>
-        </div>
     </header>
-     
-    <section class="px-4 sm:px-6 max-w-4xl mx-auto -mt-6 sm:-mt-8 relative z-20 mb-16 sm:mb-20 reveal">
-        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-blue-900/10 border border-blue-50 overflow-hidden">
-            <div class="flex items-center p-4 sm:p-6 md:p-8 bg-white border-b border-blue-50/80">
-                <div class="flex items-center gap-3 sm:gap-5">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-blue-100 to-indigo-50 text-blue-700 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-inner border border-blue-200/50 shrink-0">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    </div>
-                    <span class="flex flex-col sm:flex-row sm:items-center break-keep font-bold text-lg sm:text-xl md:text-2xl text-gray-800">마음 열기 <span class="text-blue-600 font-bold sm:ml-2 text-sm sm:text-lg mt-0.5 sm:mt-0">(슬픈 마음 있는 사람)</span></span>
-                </div>
-            </div>
-            
-            <div class="p-4 sm:p-6 md:p-10 pt-6 sm:pt-8 bg-white text-center">
-                <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 mb-4 sm:mb-6 flex items-center justify-center gap-2 font-serif-kr">
-                    <span class="text-blue-600">♬</span> 찬송가 91장 - 슬픈 마음 있는 사람
-                </h3>
-                <div class="w-full rounded-xl sm:rounded-2xl flex flex-col items-center justify-center mb-6 sm:mb-8 overflow-hidden relative border border-gray-100 shadow-sm bg-slate-50">
-                    <img src="2026-12-13 praise.jpg" onerror="this.src='https://placehold.co/800x400/eff6ff/1e3a8a?text=찬송가+91장+슬픈+마음+있는+사람+악보'" alt="슬픈 마음 있는 사람 악보" class="w-full h-auto max-w-2xl mx-auto object-contain bg-white">
-                </div>
-                <div class="text-center text-gray-700 leading-relaxed font-medium bg-blue-50/60 p-5 sm:p-8 rounded-xl sm:rounded-2xl border border-blue-100/60 shadow-inner text-sm sm:text-base break-keep">
-                    <p class="mb-3 sm:mb-4">슬픈 마음 있는 사람 예수 이름 믿으면<br class="hidden sm:block"> 영원토록 변함없는 기쁜 마음 얻으리</p>
-                    <p class="text-blue-800 font-bold text-base sm:text-lg md:text-xl">예수의 이름은 세상의 소망이요<br class="hidden sm:block"> 예수의 이름은 천국의 기쁨일세</p>
-                </div>
-            </div>
-        </div>
-    </section>
-     
-    <section class="px-4 sm:px-6 max-w-4xl mx-auto relative z-10 mb-16 sm:mb-24 reveal">
-        <div class="bg-white rounded-[1.5rem] sm:rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden p-6 sm:p-8 md:p-14">
-            <div class="flex flex-col items-center text-center mb-10 sm:mb-12">
-                <span class="section-badge text-xs sm:text-sm">대림절 두 번째 주일 말씀요약</span>
-                <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-gray-800 break-keep font-serif-kr mt-2">로마서 1장 1~16절 /<br class="md:hidden"/> 복음의 이야기, 예수님께 전념하라</h2>
-            </div>
-            
-            <div class="space-y-10 sm:space-y-14">
-                
-                <!-- 묵상 1 -->
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-blue-900 border-b-2 border-blue-200 pb-3 mb-5 inline-block break-keep">1. 복음을 듣지 않으면 변질된다</h3>
-                    <p class="text-gray-700 leading-relaxed break-keep font-medium mb-6 text-sm sm:text-base md:text-lg">
-                        '잼 실험'과 '사진 선택 실험'이 보여주듯, 선택지를 열어둘수록 인간은 자유가 아니라 만성적인 불안과 긴장에 시달립니다. 믿음이 좋다고 소문났던 로마교회조차 복음이 흐르지 않자 내부 갈등으로 변질될 위기에 놓였습니다. 오늘날 성도들도 세상의 소리는 몇 시간씩 들으면서 정작 성경은 하루 평균 9분밖에 읽지 않을 때, 영혼에는 <strong class="text-blue-700 bg-blue-50 px-1 rounded">'판단'과 '위선'이라는 고질병</strong>이 찾아옵니다.
-                    </p>
-                    
-                    <div class="grid md:grid-cols-2 gap-5 mt-6">
-                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 relative overflow-hidden group hover:border-slate-300 transition-colors">
-                            <h4 class="font-bold text-slate-800 text-lg mb-2 relative z-10">열어둔 퇴로와 과거의 평판</h4>
-                            <p class="text-slate-600 text-sm sm:text-base break-keep relative z-10">
-                                "안 되면 내 방식대로 돌아가야지"라며 퇴로를 열어두거나 사데 교회처럼 과거의 평판에 기대어 살면, 주님께 몰입하지 못한 채 영적으로 무너집니다.
-                            </p>
-                        </div>
-                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-200 relative overflow-hidden group hover:border-blue-300 transition-colors shadow-sm">
-                            <h4 class="font-bold text-blue-800 text-lg mb-2 relative z-10">날마다 복음을 듣는 삶</h4>
-                            <p class="text-blue-700 text-sm sm:text-base break-keep relative z-10">
-                                직분이나 과거의 경험이 우리를 지켜주지 않습니다. 하나님의 백성일수록 날마다 복음을 들을 때 변질되지 않고 참된 평안을 지킬 수 있습니다.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-     
-                <!-- 묵상 2 -->
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-blue-900 border-b-2 border-blue-200 pb-3 mb-5 inline-block break-keep">2. 복음(에반겔리온)은 '예수 그리스도의 이야기'다</h3>
-                    <p class="text-gray-700 leading-relaxed break-keep font-medium mb-6 text-sm sm:text-base md:text-lg">
-                        로마 제국의 '복음(에반겔리온)'은 폭력과 힘으로 정복하는 황제의 승전보였지만, 하나님 나라의 복음은 <strong>십자가의 죽음과 부활로 우리를 살리신 예수 그리스도의 이야기</strong>입니다. 우리의 존재 자체가 '예수 그리스도의 것'(롬 1:6)이기에, 예수님의 이야기를 듣지 않으면 주인이 바뀌고 평강을 잃어버립니다.
-                    </p>
-                    
-                    <div class="quote-box">
-                        <p class="text-gray-700 leading-relaxed break-keep text-base sm:text-lg md:text-xl font-medium relative z-10 font-serif-kr">
-                            "성결의 영으로는 죽은 자들 가운데서 부활하사 능력으로 하나님의 아들로 선포되셨으니 곧 우리 주 예수 그리스도시니라"<br>
-                            <span class="text-sm sm:text-base text-gray-500 mt-2 block not-italic">- 로마서 1:4</span>
-                        </p>
-                    </div>
 
-                    <p class="text-gray-700 leading-relaxed break-keep font-medium mt-6 text-sm sm:text-base md:text-lg">
-                        바울이 로마의 모든 배경을 뒤로하고 '예수 그리스도의 종'이 되기로 결단했듯, 우리가 <span class="bg-blue-100 text-blue-800 px-1 rounded font-bold">오직 예수님의 이야기를 깊이 듣고 경험할 때</span> 잃어버렸던 은혜와 평강이 회복됩니다.
+    <!-- 메인 컴팩트 카드 컨테이너 -->
+    <main class="max-w-2xl mx-auto px-3.5 sm:px-5 -mt-6 relative z-20 space-y-4 sm:space-y-5 pb-10">
+
+        <!-- 슬림 섹션 빠른 이동 내비게이션 -->
+        <nav aria-label="나눔지 섹션 이동" class="bg-white/95 backdrop-blur-md rounded-2xl shadow-md shadow-slate-900/5 border border-slate-200/80 p-1.5 grid grid-cols-4 gap-1">
+            <a href="#praise" class="text-center py-2 px-2 rounded-xl text-xs sm:text-[13px] font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">찬양</a>
+            <a href="#summary" class="text-center py-2 px-2 rounded-xl text-xs sm:text-[13px] font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">말씀요약</a>
+            <a href="#sharing" class="text-center py-2 px-2 rounded-xl text-xs sm:text-[13px] font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">나눔질문</a>
+            <a href="#prayer" class="text-center py-2 px-2 rounded-xl text-xs sm:text-[13px] font-bold text-slate-700 hover:bg-blue-50 hover:text-blue-900 transition-colors">기도</a>
+        </nav>
+
+        <!-- 섹션 1: 마음 열기 (찬양 & 악보) -->
+        <section id="praise" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden reveal active">
+            <!-- 카드 헤더 -->
+            <div class="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 border-b border-slate-100 bg-gradient-to-r from-slate-50/90 to-amber-50/40">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1b335c] text-amber-200 flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block text-[10px] sm:text-[11px] font-bold text-amber-700 tracking-wider uppercase leading-none mb-0.5">마음 열기</span>
+                        <h2 class="font-serif-kr font-bold text-sm sm:text-base text-slate-900 truncate">찬송가 430장 · 주와 같이 길 가는 것</h2>
+                    </div>
+                </div>
+                <!-- 악보 확대 버튼 -->
+                <button type="button" id="openScoreBtn" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-800 transition-colors shadow-sm" aria-label="악보 크게 보기">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0zM11 8v6m-3-3h6"></path>
+                    </svg>
+                    <span>크게 보기</span>
+                </button>
+            </div>
+
+            <!-- 악보 및 가사 본문 -->
+            <div class="p-3.5 sm:p-5 space-y-3.5">
+                <!-- 클릭 시 확대되는 악보 컨테이너 -->
+                <button type="button" id="scoreImageTrigger" class="block w-full rounded-xl overflow-hidden border border-slate-200/80 bg-slate-50 hover:border-blue-300 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-300" aria-label="악보 이미지를 눌러 크게 보기">
+                    <img id="scoreImage"
+                         src="2026-12-27 praise.jpeg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x460/f1f5f9/1e3a6e?text=Hymn+430+Score';"
+                         alt="찬송가 430장 주와 같이 길 가는 것 악보"
+                         class="w-full h-auto max-w-lg mx-auto object-contain bg-white">
+                </button>
+
+                <!-- 중복 제거 후 악보에 맞춘 핵심 가사 카드 -->
+                <div class="bg-gradient-to-br from-blue-50/70 to-amber-50/40 border border-blue-100/80 rounded-xl px-4 py-3 sm:py-3.5 text-center break-keep">
+                    <p class="text-[13px] sm:text-sm text-slate-700 leading-relaxed mb-1.5">
+                        주와 같이 길 가는 것 즐거운 일 아닌가<br class="hidden sm:block"> 우리 주님 걸어가신 발자취를 밟겠네
+                    </p>
+                    <p class="text-[13.5px] sm:text-[15px] font-bold text-[#1b335c] leading-relaxed">
+                        한 걸음 한 걸음 주 예수와 함께<br class="hidden sm:block"> 날마다 날마다 우리 걸어가리
                     </p>
                 </div>
-     
-                <!-- 묵상 3 -->
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-blue-900 border-b-2 border-blue-200 pb-3 mb-5 inline-block break-keep">3. 대림절, '자발적 전념'으로 주님을 기다리라</h3>
-                    
-                    <div>
-                        <p class="text-gray-700 leading-relaxed break-keep font-medium text-sm sm:text-base md:text-lg">
-                            예수님은 하늘 보좌의 모든 선택지를 닫고, 퇴로 없는 십자가의 길로 우리를 향해 끝까지 전념하셨습니다. 이제 우리도 '무한 탐색 모드'를 거부하고 대림절의 세 가지 거룩한 태도로 주님께 전념합시다.<br><br>
-                            • <strong class="text-blue-800">비움:</strong> 분주한 연말, 세상의 소음과 주님 외에 의지하던 선택지들을 내려놓고 마음을 비웁시다.<br>
-                            • <strong class="text-blue-800">깨어있음:</strong> 과거의 신앙에 안주하지 말고 하루 한 장 말씀 묵상과 기도의 자리를 지킵시다.<br>
-                            • <strong class="text-blue-800">함께:</strong> 나 홀로 신앙을 넘어 소그룹 공동체 안에서 <strong class="text-blue-700 bg-blue-50 px-1 rounded">피차 안위함을 얻으며(롬 1:12)</strong> 주님을 함께 기다립시다.
+            </div>
+        </section>
+
+        <!-- 섹션 2: 말씀요약 (슬림 타임라인 레이아웃) -->
+        <section id="summary" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 reveal">
+            <!-- 섹션 타이틀 -->
+            <div class="flex flex-col items-center text-center mb-5 pb-4 border-b border-slate-100">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-[#1b335c] text-amber-100 text-[11px] font-bold tracking-wide mb-2">12월 27일 말씀요약</span>
+                <h2 class="font-serif-kr text-lg sm:text-xl font-extrabold text-slate-900 break-keep leading-snug">
+                    임마누엘, 영생의 시작
+                </h2>
+                <p class="text-[11px] sm:text-xs text-slate-500 mt-1 font-medium">출 3:15 · 마 1:23 · 요 14:16-18</p>
+            </div>
+
+            <!-- 3단계 핵심 말씀 타임라인 -->
+            <div class="relative pl-8 sm:pl-10 space-y-6 before:content-[''] before:absolute before:left-[9px] sm:before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-blue-200 before:via-amber-200 before:to-sky-200">
+
+                <!-- 묵상 1: 여호와 -->
+                <article class="relative">
+                    <span class="absolute -left-8 sm:-left-10 top-0.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#1b335c] text-amber-200 text-[11px] font-black flex items-center justify-center shadow-sm ring-4 ring-white">1</span>
+                    <h3 class="text-[15px] sm:text-base font-bold text-[#1b335c] mb-1.5 break-keep">
+                        여호와(YHWH) — "내가 지금 여기, 너와 함께 있다"
+                    </h3>
+                    <p class="text-[13.5px] sm:text-[14.5px] text-slate-600 leading-relaxed break-keep mb-3">
+                        하나님의 영원한 이름 '여호와(YHWH)'는 히브리어 동사 '하야(있다·존재하다)'에서 유래했습니다. 저 멀리 계신 분이 아니라 <strong class="text-slate-900 font-semibold bg-amber-100/70 px-1 rounded">"지금 여기, 너의 삶 한복판에 살아 움직이며 실제로 함께 있다"</strong>는 뜨거운 약속이며, 우리와 함께 숨 쉬길 원하시는 아버지이십니다.
+                    </p>
+                    <!-- 하나님의 세 가지 이름 미니 카드 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-3">
+                            <span class="inline-block text-[10px] font-bold text-blue-700 bg-blue-100/70 px-1.5 py-0.5 rounded mb-1">여호와 이레</span>
+                            <p class="text-[12.5px] text-slate-600 leading-snug break-keep">너를 위해 준비하는 하나님으로 네 곁에 있기를 원한다</p>
+                        </div>
+                        <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-3">
+                            <span class="inline-block text-[10px] font-bold text-indigo-700 bg-indigo-100/70 px-1.5 py-0.5 rounded mb-1">여호와 삼마</span>
+                            <p class="text-[12.5px] text-slate-600 leading-snug break-keep">바로 네가 서 있는 그 자리에 계시는 하나님으로 있기를 원한다</p>
+                        </div>
+                        <div class="bg-amber-50/60 border border-amber-200/70 rounded-xl p-3">
+                            <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-200/60 px-1.5 py-0.5 rounded mb-1">여호와 라파</span>
+                            <p class="text-[12.5px] text-slate-700 leading-snug break-keep">너의 아픔을 어루만지고 치료하는 하나님으로 함께 있기를 원한다</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 묵상 2: 임마누엘 -->
+                <article class="relative">
+                    <span class="absolute -left-8 sm:-left-10 top-0.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-500 text-white text-[11px] font-black flex items-center justify-center shadow-sm ring-4 ring-white">2</span>
+                    <h3 class="text-[15px] sm:text-base font-bold text-[#1b335c] mb-1.5 break-keep">
+                        임마누엘 — 약속을 이루기 위해 오신 예수님
+                    </h3>
+                    <p class="text-[13.5px] sm:text-[14.5px] text-slate-600 leading-relaxed break-keep mb-3">
+                        함께 거하시겠다는 아버지의 약속을 이루시기 위해 예수님께서 이 땅에 오셨습니다. 주님의 또 다른 이름은 <strong class="text-slate-900 font-semibold">'하나님이 우리와 함께 계시다'는 임마누엘</strong>이며, "세상 끝날까지 너희와 항상 함께 있으리라"(마 28:20)고 약속하셨습니다.
+                    </p>
+                    <!-- 성경 구절 인용 박스 -->
+                    <blockquote class="relative bg-slate-50 border-l-[3px] border-amber-500 rounded-r-xl px-4 py-3 text-slate-700 shadow-inner">
+                        <p class="font-serif-kr text-[13.5px] sm:text-[14.5px] leading-relaxed break-keep">
+                            "보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라"
+                        </p>
+                        <cite class="block not-italic text-[11px] font-bold text-amber-700 mt-1.5 tracking-wide">마태복음 1:23</cite>
+                    </blockquote>
+                </article>
+
+                <!-- 묵상 3: 영생의 시작 -->
+                <article class="relative">
+                    <span class="absolute -left-8 sm:-left-10 top-0.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-600 text-white text-[11px] font-black flex items-center justify-center shadow-sm ring-4 ring-white">3</span>
+                    <h3 class="text-[15px] sm:text-base font-bold text-[#1b335c] mb-1.5 break-keep">
+                        영생의 시작 — 예수님과의 영원한 동행
+                    </h3>
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-xl p-3.5 text-[13.5px] sm:text-[14.5px] text-slate-700 leading-relaxed break-keep space-y-2">
+                        <p>
+                            예수님은 우리를 고아와 같이 버려두지 않으시고, 또 다른 보혜사 성령님을 보내주셔서 <strong class="text-[#1b335c]">영원토록 함께 있게 하시겠다(요 14:16, 18)</strong>고 약속하셨습니다.
+                        </p>
+                        <p>
+                            그리스도인이 되었다는 것은 <strong>예수님과의 동행이 시작되었다는 것</strong>이며, 그 동행 자체가 곧 <span class="inline-block bg-amber-200/70 text-slate-900 font-bold px-1.5 rounded text-[13px]">영생</span>입니다. 영유아부부터 장년에 이르기까지, 우리 안에 시작된 영생을 기뻐하며 온 마음으로 찬양합시다.
                         </p>
                     </div>
-                </div>
-                
+                </article>
+
             </div>
-        </div>
-    </section>
-     
-    <section class="py-16 sm:py-24 bg-white border-y border-slate-100">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 reveal">
-            <div class="text-center mb-10 sm:mb-14">
-                <span class="section-badge text-xs sm:text-sm shadow-md">소그룹 나눔</span>
-                <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-800 mt-2 break-keep font-serif-kr">나눔 및 적용 질문</h3>
-                <p class="text-gray-500 mt-4 break-keep max-w-xl mx-auto font-medium text-sm sm:text-base px-2">세상의 수많은 선택지를 닫고, 이 땅에 오신 예수님께 온전히 전념하는 삶을 함께 나누어 봅시다.</p>
+        </section>
+
+        <!-- 섹션 3: 나눔 및 적용 질문 (컴팩트 카드 스택) -->
+        <section id="sharing" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 reveal">
+            <!-- 섹션 타이틀 -->
+            <div class="text-center mb-4 pb-3 border-b border-slate-100">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold tracking-wide mb-1.5">소그룹 나눔</span>
+                <h2 class="font-serif-kr text-lg sm:text-xl font-extrabold text-slate-900 break-keep">나눔 및 적용 질문</h2>
+                <p class="text-[12.5px] sm:text-[13px] text-slate-500 mt-1 break-keep">
+                    임마누엘 하나님을 기억하며, 한 해의 은혜와 영생의 기쁨을 함께 나누어 봅시다.
+                </p>
             </div>
-            
-            <div class="space-y-6 sm:space-y-8">
-                <!-- 질문 1 -->
-                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:border-blue-300 hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-1.5 sm:w-2 h-full bg-blue-400"></div>
-                    <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
-                        <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-blue-50 text-blue-700 rounded-xl sm:rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl border border-blue-100 shadow-inner">Q1</div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 mb-3 text-lg sm:text-xl break-keep">열어둔 세상의 선택지(퇴로) 돌아보기</h4>
-                            <p class="text-gray-700 leading-relaxed break-keep text-sm sm:text-base md:text-lg mb-4">
-                                우리는 주님을 믿는다고 고백하면서도 "여차하면 내 경험과 세상의 방법을 붙잡아야지"라며 마음 한구석에 다른 선택지를 열어둔 채 살아가곤 합니다. 그러나 선택지를 열어둘수록 오히려 영혼의 긴장과 불안만 커집니다.
-                            </p>
-                            <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
-                                <p class="text-slate-700 text-sm sm:text-base break-keep font-medium">
-                                    👉 요즘 내 삶에서 주님께 온전히 몰입하지 못하게 만드는 '열어둔 선택지(세상의 방법, 염려, 비교 등)'는 무엇인가요? 그로 인해 마음이 분주하거나 불안했던 경험을 솔직하게 나누어 봅시다.
-                                </p>
-                            </div>
+
+            <div class="space-y-3">
+                <!-- Q1 -->
+                <article class="q-card border border-slate-200/90 border-l-4 border-l-blue-600 rounded-xl p-3.5 sm:p-4 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="shrink-0 w-7 h-7 rounded-lg bg-blue-50 text-blue-700 text-xs font-black flex items-center justify-center border border-blue-100">Q1</span>
+                            <h3 class="q-title font-bold text-[14.5px] sm:text-[15.5px] text-slate-900 break-keep leading-snug transition-colors">올 한 해 내가 만난 '여호와' 하나님</h3>
                         </div>
+                        <button type="button" class="q-check-btn shrink-0 w-7 h-7 rounded-full border border-slate-300 text-transparent hover:border-blue-400 flex items-center justify-center transition-colors" aria-label="Q1 나눔 완료 표시" aria-pressed="false">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </button>
                     </div>
-                </div>
-                
-                <!-- 질문 2 -->
-                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:border-indigo-400 hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-1.5 sm:w-2 h-full bg-indigo-400"></div>
-                    <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
-                        <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-indigo-50 text-indigo-700 rounded-xl sm:rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl border border-indigo-100 shadow-inner">Q2</div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 mb-3 text-lg sm:text-xl break-keep">내 안에 흐르는 '예수님의 이야기' 점검하기</h4>
-                            <p class="text-gray-700 leading-relaxed break-keep text-sm sm:text-base md:text-lg mb-4">
-                                하루 종일 스마트폰과 세상의 소리는 들으면서 정작 예수님의 이야기가 내 안에 흐르지 않을 때, 우리는 과거의 신앙 평판에 기대어 살거나 남을 쉽게 판단하는 모습으로 변질되기 쉽습니다.
-                            </p>
-                            <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
-                                <p class="text-slate-700 text-sm sm:text-base break-keep font-medium">
-                                    👉 최근 나의 하루를 가장 많이 채우고 있는 소리는 무엇인가요? 세상의 소음을 잠시 끄고 예수님의 이야기(말씀과 기도)에 귀 기울였을 때 은혜와 평강을 회복했던 경험이 있다면 나누어 봅시다.
-                                </p>
-                            </div>
+                    <p class="text-[13px] sm:text-[13.5px] text-slate-600 leading-relaxed break-keep mb-2.5">
+                        준비하시는 하나님(여호와 이레), 내가 선 자리에 거하시는 하나님(여호와 삼마), 아픔을 치료하시는 하나님(여호와 라파)으로 우리 삶 한복판에 함께 계셨습니다.
+                    </p>
+                    <div class="bg-blue-50/60 border border-blue-100/80 rounded-lg px-3 py-2.5 text-[13px] sm:text-[13.5px] font-medium text-slate-800 leading-relaxed break-keep">
+                        <span class="text-blue-700 font-bold mr-1">나눔</span>
+                        올 한 해를 돌아볼 때, 하나님께서 나의 삶 한복판에 살아 움직이며 함께 계셨다고 가장 깊이 느꼈던 순간은 언제인가요? (이레·삼마·라파 중 내게 특별히 다가온 하나님의 이름을 나누어 봅시다.)
+                    </div>
+                </article>
+
+                <!-- Q2 -->
+                <article class="q-card border border-slate-200/90 border-l-4 border-l-indigo-500 rounded-xl p-3.5 sm:p-4 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="shrink-0 w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-black flex items-center justify-center border border-indigo-100">Q2</span>
+                            <h3 class="q-title font-bold text-[14.5px] sm:text-[15.5px] text-slate-900 break-keep leading-snug transition-colors">고아와 같이 버려두지 않으시는 '임마누엘'</h3>
                         </div>
+                        <button type="button" class="q-check-btn shrink-0 w-7 h-7 rounded-full border border-slate-300 text-transparent hover:border-indigo-400 flex items-center justify-center transition-colors" aria-label="Q2 나눔 완료 표시" aria-pressed="false">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </button>
                     </div>
-                </div>
-                
-                <!-- 질문 3 -->
-                <div class="bg-white p-6 sm:p-8 md:p-10 rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 hover:border-sky-400 hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
-                    <div class="absolute top-0 left-0 w-1.5 sm:w-2 h-full bg-sky-400"></div>
-                    <div class="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
-                        <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-sky-50 text-sky-700 rounded-xl sm:rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl border border-sky-100 shadow-inner">Q3</div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 mb-3 text-lg sm:text-xl break-keep">대림절, '자발적 전념'의 한 걸음 실천하기</h4>
-                            <p class="text-gray-700 leading-relaxed break-keep text-sm sm:text-base md:text-lg mb-4">
-                                퇴로 없는 십자가의 사랑으로 우리에게 오신 예수님을 맞이하며, 이번 대림절을 거룩한 훈련의 시간으로 삼아봅시다. 주님께 전념하는 구체적인 태도는 '비움', '깨어있음', 그리고 '함께'입니다.
-                            </p>
-                            <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
-                                <p class="text-slate-700 text-sm sm:text-base break-keep font-medium">
-                                    👉 이번 한 주간 [비움(미디어·욕심 줄이기) / 깨어있음(하루 한 장 말씀·기도) / 함께(지체에게 안부 묻고 위로하기)] 중 내가 의도적으로 결단하고 실천할 한 가지는 무엇인가요? 서로의 결단을 위해 함께 기도합시다.
-                                </p>
-                            </div>
+                    <p class="text-[13px] sm:text-[13.5px] text-slate-600 leading-relaxed break-keep mb-2.5">
+                        때로는 혼자 남겨진 것 같지만, 주님은 우리를 고아와 같이 버려두지 않으시고 보혜사 성령님으로 영원토록 함께하시겠다고 약속하셨습니다.
+                    </p>
+                    <div class="bg-indigo-50/60 border border-indigo-100/80 rounded-lg px-3 py-2.5 text-[13px] sm:text-[13.5px] font-medium text-slate-800 leading-relaxed break-keep">
+                        <span class="text-indigo-700 font-bold mr-1">나눔</span>
+                        지금 내 삶에서 임마누엘 주님의 위로와 동행이 가장 간절히 필요한 영역(가정, 건강, 일터, 관계 등)은 어디인가요? 서로의 마음을 나누며 "예수님이 함께 계십니다"라고 축복해 줍시다.
+                    </div>
+                </article>
+
+                <!-- Q3 -->
+                <article class="q-card border border-slate-200/90 border-l-4 border-l-amber-500 rounded-xl p-3.5 sm:p-4 transition-colors">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="shrink-0 w-7 h-7 rounded-lg bg-amber-50 text-amber-800 text-xs font-black flex items-center justify-center border border-amber-200">Q3</span>
+                            <h3 class="q-title font-bold text-[14.5px] sm:text-[15.5px] text-slate-900 break-keep leading-snug transition-colors">영생의 동행을 축하하며 맞이하는 새해</h3>
                         </div>
+                        <button type="button" class="q-check-btn shrink-0 w-7 h-7 rounded-full border border-slate-300 text-transparent hover:border-amber-400 flex items-center justify-center transition-colors" aria-label="Q3 나눔 완료 표시" aria-pressed="false">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                        </button>
                     </div>
-                </div>
+                    <p class="text-[13px] sm:text-[13.5px] text-slate-600 leading-relaxed break-keep mb-2.5">
+                        그리스도인에게 영생은 먼 미래의 이야기가 아니라, 바로 지금 예수님과 함께 걷는 동행의 시작입니다.
+                    </p>
+                    <div class="bg-amber-50/60 border border-amber-200/70 rounded-lg px-3 py-2.5 text-[13px] sm:text-[13.5px] font-medium text-slate-800 leading-relaxed break-keep">
+                        <span class="text-amber-800 font-bold mr-1">나눔</span>
+                        한 해를 감사로 마무리하고 다가오는 새해를 맞이하며, 예수님과의 '영생의 동행'을 더욱 깊이 누리기 위해 결단하고 싶은 작은 실천(감사 고백, 찬양, 가족·이웃과 함께 예배하기 등)은 무엇인가요?
+                    </div>
+                </article>
             </div>
-        </div>
-    </section>
-     
-    <section class="py-16 sm:py-24 bg-pattern px-4 sm:px-6 border-t border-blue-100/50 reveal">
-        <div class="max-w-4xl mx-auto">
-     
-            <div class="bg-white border-2 border-blue-200/60 rounded-[1.5rem] sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl shadow-blue-100/50 text-center relative z-20">
-                <div class="absolute -top-5 sm:-top-6 left-1/2 transform -translate-x-1/2 bg-white px-3 sm:px-4">
-                    <div class="bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 p-2 sm:p-3 rounded-full shadow-sm border border-blue-200/50">
-                        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-                    </div>
+        </section>
+
+        <!-- 섹션 4: 이번 주 우리의 기도 -->
+        <section id="prayer" class="bg-white rounded-2xl shadow-sm border border-blue-100/90 overflow-hidden reveal">
+            <!-- 상단 포인트 바 -->
+            <div class="h-1 bg-gradient-to-r from-[#1b335c] via-blue-500 to-amber-400"></div>
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <span class="w-7 h-7 rounded-full bg-blue-50 text-[#1b335c] flex items-center justify-center border border-blue-100">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </span>
+                    <h2 class="font-serif-kr text-lg sm:text-xl font-extrabold text-slate-900">이번 주 우리의 기도</h2>
                 </div>
-                <h3 class="text-xl sm:text-2xl font-black text-gray-800 mb-6 sm:mb-8 mt-2 break-keep font-serif-kr">
-                    이번 주 우리의 기도
-                </h3>
-                <ul class="text-gray-700 text-left space-y-4 font-medium break-keep text-sm sm:text-base md:text-lg">
-                    <li class="bg-slate-50 p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex items-start gap-3 hover:bg-blue-50/50 transition-colors">
-                        <span class="text-blue-500 mt-1">🙏</span>
-                        <div><span class="text-gray-900 font-black">복음의 회복:</span> 과거의 신앙 평판에 안주하지 않고 날마다 예수 그리스도의 이야기를 깊이 들음으로, 판단과 위선에서 벗어나 은혜와 평강을 회복하게 하소서.</div>
+
+                <!-- 기도 제목 3가지 (슬림 리스트) -->
+                <ul class="divide-y divide-slate-100 rounded-xl border border-slate-100 bg-slate-50/60 overflow-hidden">
+                    <li class="flex items-start gap-3 p-3.5 sm:px-4 sm:py-3.5 hover:bg-blue-50/40 transition-colors">
+                        <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#1b335c] text-amber-200 text-[10px] font-bold flex items-center justify-center">1</span>
+                        <p class="text-[13.5px] sm:text-[14.5px] text-slate-700 leading-relaxed break-keep">
+                            <strong class="text-slate-900 font-bold">임마누엘의 감사:</strong> 올 한 해도 여호와 이레, 삼마, 라파의 하나님으로 우리 삶 한복판에 함께 거하시며 지켜주신 아버지의 크신 은혜에 감사드립니다.
+                        </p>
                     </li>
-                    <li class="bg-slate-50 p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex items-start gap-3 hover:bg-blue-50/50 transition-colors">
-                        <span class="text-blue-500 mt-1">🙏</span>
-                        <div><span class="text-gray-900 font-black">자발적 전념:</span> 무한 탐색의 불안을 멈추고 세상의 다른 선택지와 퇴로를 닫게 하소서. 오직 예수 그리스도 한 분께 전념하는 참된 자유와 안식을 누리게 하소서.</div>
+                    <li class="flex items-start gap-3 p-3.5 sm:px-4 sm:py-3.5 hover:bg-blue-50/40 transition-colors">
+                        <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#1b335c] text-amber-200 text-[10px] font-bold flex items-center justify-center">2</span>
+                        <p class="text-[13.5px] sm:text-[14.5px] text-slate-700 leading-relaxed break-keep">
+                            <strong class="text-slate-900 font-bold">성령님과의 동행:</strong> 어떤 상황에서도 우리를 고아와 같이 버려두지 않으시는 보혜사 성령님을 의지하며, 두려움 없이 담대히 새해를 맞이하게 하소서.
+                        </p>
                     </li>
-                    <li class="bg-slate-50 p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 flex items-start gap-3 hover:bg-blue-50/50 transition-colors">
-                        <span class="text-blue-500 mt-1">🙏</span>
-                        <div><span class="text-gray-900 font-black">함께하는 대림절:</span> 세상의 소음을 비우고 말씀과 기도로 깨어 있으며, 소그룹 공동체 안에서 피차 안위하며 다시 오실 주님을 함께 기다리게 하소서.</div>
+                    <li class="flex items-start gap-3 p-3.5 sm:px-4 sm:py-3.5 hover:bg-blue-50/40 transition-colors">
+                        <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#1b335c] text-amber-200 text-[10px] font-bold flex items-center justify-center">3</span>
+                        <p class="text-[13.5px] sm:text-[14.5px] text-slate-700 leading-relaxed break-keep">
+                            <strong class="text-slate-900 font-bold">온 세대의 찬양:</strong> 영유아부부터 장년에 이르기까지 주사랑교회 모든 성도가 예수님과 함께 시작된 영생의 기쁨을 날마다 찬양하는 복된 공동체가 되게 하소서.
+                        </p>
                     </li>
                 </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-     
-    <footer class="bg-slate-900 text-slate-300 py-16 sm:py-20 px-4 sm:px-6 text-center">
-        <div class="max-w-3xl mx-auto reveal">
-            <h3 class="text-xl sm:text-2xl md:text-3xl font-black mb-5 sm:mb-6 text-white leading-relaxed break-keep italic font-serif-kr">
-                "내가 복음을 부끄러워하지 아니하노니<br class="hidden md:block"/> 이 복음은 모든 믿는 자에게 구원을 주시는 하나님의 능력이 됨이라"
-            </h3>
-            <p class="text-blue-400 text-xs sm:text-sm font-medium mb-10 sm:mb-12 tracking-widest uppercase opacity-80">로마서 1:16</p>
-            <div class="w-12 sm:w-16 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mx-auto mb-8 sm:mb-10 rounded-full"></div>
-            <p class="text-base sm:text-lg md:text-xl font-light leading-relaxed break-keep text-slate-400">
-                예수님께서 퇴로 없는 사랑으로 우리에게 오셨습니다.<br class="md:hidden"/>
-                이번 대림절, 오직 주님께 전념함으로 <strong class="text-white font-bold">참된 자유와 평강을 누리는 한 주</strong>가 되시길 축복합니다.
+    </main>
+
+    <!-- 하단 컴팩트 푸터 -->
+    <footer class="bg-[#0f1c31] text-slate-300 py-10 sm:py-12 px-4 text-center">
+        <div class="max-w-xl mx-auto">
+            <p class="font-serif-kr text-base sm:text-xl font-bold text-white leading-relaxed break-keep mb-1.5">
+                "볼지어다 내가 세상 끝날까지<br class="sm:hidden"> 너희와 항상 함께 있으리라 하시니라"
             </p>
+            <p class="text-[11px] sm:text-xs font-semibold text-amber-300/90 tracking-widest uppercase mb-5">마태복음 28:20</p>
+            <div class="w-10 h-0.5 bg-amber-300/60 mx-auto mb-5 rounded-full"></div>
+            <p class="text-[13px] sm:text-sm text-slate-300/90 leading-relaxed break-keep font-light">
+                예수님이 지금 여기, 우리와 함께 하십니다.<br>
+                임마누엘 주님과 함께 <strong class="text-white font-semibold">영생의 기쁨을 찬양하며 한 해를 마무리하는 복된 한 주</strong> 되시길 축복합니다.
+            </p>
+            <div class="mt-7 pt-4 border-t border-white/10 text-[11px] font-bold text-slate-400 tracking-widest uppercase">
+                주사랑교회 · 소그룹 나눔지
+            </div>
         </div>
-        <div class="mt-16 sm:mt-20 text-slate-500 text-xs sm:text-sm font-bold tracking-widest uppercase">주사랑교회 | 소그룹 나눔지</div>
     </footer>
-     
+
+    <!-- 악보 확대 보기 모달 -->
+    <div id="scoreModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="찬송가 악보 확대 보기">
+        <button type="button" id="closeScoreBtn" class="absolute top-3 right-3 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors" aria-label="확대 창 닫기">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+        <div class="max-w-3xl w-full max-h-[88vh] overflow-auto rounded-2xl bg-white p-2 shadow-2xl">
+            <img id="modalScoreImage"
+                 src="2026-12-27 praise.jpeg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/800x460/f1f5f9/1e3a6e?text=Hymn+430+Score';"
+                 alt="찬송가 430장 주와 같이 길 가는 것 확대 악보"
+                 class="w-full h-auto object-contain">
+        </div>
+    </div>
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-     
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target);
+            // 1. 스크롤 진입 애니메이션 처리 (오류 방지 및 즉각 반응)
+            try {
+                const revealEls = document.querySelectorAll(".reveal");
+                if ("IntersectionObserver" in window) {
+                    const observer = new IntersectionObserver((entries, obs) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("active");
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, { root: null, rootMargin: "0px 0px -15px 0px", threshold: 0.05 });
+
+                    revealEls.forEach((el) => observer.observe(el));
+                } else {
+                    revealEls.forEach((el) => el.classList.add("active"));
+                }
+            } catch (err) {
+                document.querySelectorAll(".reveal").forEach((el) => el.classList.add("active"));
+            }
+
+            // 2. 악보 확대 모달 열기/닫기 제어
+            try {
+                const modal = document.getElementById("scoreModal");
+                const openBtn = document.getElementById("openScoreBtn");
+                const imgTrigger = document.getElementById("scoreImageTrigger");
+                const closeBtn = document.getElementById("closeScoreBtn");
+                const sourceImg = document.getElementById("scoreImage");
+                const modalImg = document.getElementById("modalScoreImage");
+
+                const openModal = () => {
+                    if (!modal) return;
+                    // 원본 이미지가 fallback으로 바뀐 경우에도 동일하게 동기화
+                    if (sourceImg && modalImg) {
+                        modalImg.src = sourceImg.currentSrc || sourceImg.src;
                     }
+                    modal.classList.remove("hidden");
+                    document.body.classList.add("overflow-hidden");
+                };
+
+                const closeModal = () => {
+                    if (!modal) return;
+                    modal.classList.add("hidden");
+                    document.body.classList.remove("overflow-hidden");
+                };
+
+                if (openBtn) openBtn.addEventListener("click", openModal);
+                if (imgTrigger) imgTrigger.addEventListener("click", openModal);
+                if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+                // 배경 영역 클릭 또는 ESC 키로 닫기
+                if (modal) {
+                    modal.addEventListener("click", (e) => {
+                        if (e.target === modal) closeModal();
+                    });
+                }
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") closeModal();
                 });
-            }, observerOptions);
-     
-            document.querySelectorAll('.reveal').forEach(element => {
-                observer.observe(element);
-            });
+            } catch (err) {
+                console.error("악보 모달 초기화 오류:", err);
+            }
+
+            // 3. 소그룹 나눔 질문 완료 체크 토글
+            try {
+                document.querySelectorAll(".q-check-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const card = btn.closest(".q-card");
+                        if (!card) return;
+                        const isDone = card.classList.toggle("is-done");
+                        btn.setAttribute("aria-pressed", String(isDone));
+                    });
+                });
+            } catch (err) {
+                console.error("질문 체크 토글 오류:", err);
+            }
         });
     </script>
 </body>
